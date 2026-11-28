@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login — Sai University Campus Lost and Found Portal</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/auth.css" />
+    <link rel="stylesheet" href="/css/animations.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-bar" id="main-nav-bar">
+        <a href="/index.html" class="brand-link">
+          <img src="/assets/icons/sai-crest.svg" alt="" class="brand-logo" />
+          <span>Sai University</span>
+        </a>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <a href="/index.html" class="nav-link" data-nav="home">Home</a>
+          <a href="/browse-items.html" class="nav-link" data-nav="browse">Browse Items</a>
+          <a href="/report-item.html?type=lost" class="nav-link" data-nav="report-lost">Report Lost</a>
+          <a href="/report-item.html?type=found" class="nav-link" data-nav="report-found">Report Found</a>
+          <a href="/claims.html" class="nav-link" data-nav="claims">My Claims</a>
+          <a href="/index.html#about-us" class="nav-link" data-nav="about">About Us</a>
+        </nav>
+        <div class="nav-actions" id="nav-actions">
+          <a href="/register.html" class="btn btn-primary btn-sm">Register</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="auth-main">
+      <div class="container auth-split">
+        <section class="auth-visual-panel">
+          <div class="auth-ring r1" aria-hidden="true"></div>
+          <div class="auth-ring r2" aria-hidden="true"></div>
+          <div class="auth-ring r3" aria-hidden="true"></div>
+
+          <div class="auth-visual-content">
+            <p class="section-kicker" style="margin-bottom:0.65rem;">SAI UNIVERSITY · PORTAL ACCESS</p>
+            <h1 class="auth-visual-title">Welcome Back.</h1>
+            <p class="auth-visual-subtitle">Sign in to your Sai University account to manage item reports, verify ownership claims, and track recoveries.</p>
+          </div>
+
+          <div class="auth-photo-frame">
+            <img src="/assets/images/backpack.jpg" alt="Sai University Campus Backpack" referrerpolicy="no-referrer" />
+          </div>
+
+          <div class="auth-highlights">
+            <span>HttpOnly secure session cookies &amp; JWT verification</span>
+            <span>Instant alerts when your lost items match campus reports</span>
+          </div>
+        </section>
+
+        <div style="display:flex;flex-direction:column;gap:1.5rem;">
+          <section class="glass-card auth-form-panel">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1.35rem;">
+              <div>
+                <h2 class="auth-heading" id="login-card-title">Student Login</h2>
+                <p class="auth-subtext" id="login-card-subtitle" style="margin-bottom:0;">Access your Sai University student account.</p>
+              </div>
+              <div class="segmented-control" style="grid-template-columns:repeat(2, auto);min-width:220px;">
+                <button type="button" class="segmented-btn active" data-login-mode="user">Student Login</button>
+                <button type="button" class="segmented-btn" data-login-mode="admin">Admin Login</button>
+              </div>
+            </div>
+
+            <div id="login-form-wrapper">
+              <div id="login-alert" class="alert alert-danger hidden" role="alert" style="margin-bottom:1rem;"></div>
+
+              <form id="login-form" class="form-grid" novalidate>
+                <div class="form-field">
+                  <label for="login-email" class="form-label">Email Address</label>
+                  <input type="email" id="login-email" class="form-input" placeholder="name@saiuniversity.edu.in" required />
+                  <span class="form-error" id="login-email-error"></span>
+                </div>
+
+                <div class="form-field">
+                  <label for="login-password" class="form-label">Password</label>
+                  <div class="password-wrap">
+                    <input type="password" id="login-password" class="form-input" placeholder="Enter your password" required />
+                    <button type="button" class="password-toggle-btn" data-toggle-password="login-password">Show</button>
+                  </div>
+                  <span class="form-error" id="login-password-error"></span>
+                </div>
+
+                <div class="auth-options-row">
+                  <label class="checkbox-label">
+                    <input type="checkbox" id="remember-me" />
+                    <span>Remember Me</span>
+                  </label>
+                  <a href="#" id="forgot-password-trigger" class="auth-link">Forgot Password?</a>
+                </div>
+
+                <button type="submit" id="login-submit-btn" class="btn btn-primary" style="width:100%;">Sign In</button>
+              </form>
+
+              <p id="student-register-prompt" style="margin:1.25rem 0 0;text-align:center;color:var(--text-secondary);font-size:0.9rem;">
+                Don't have an account? <a href="/register.html" class="auth-link">Register here</a>
+              </p>
+            </div>
+
+            <div id="admin-bootstrap-card" class="hidden">
+              <div class="alert alert-info" style="margin-bottom:1rem;">
+                No administrator account exists yet. Create the first portal administrator account below (this setup locks automatically once claimed).
+              </div>
+              <div id="bootstrap-alert" class="alert alert-danger hidden" role="alert" style="margin-bottom:1rem;"></div>
+              <form id="bootstrap-admin-form" class="form-grid">
+                <div class="form-row-2">
+                  <div class="form-field">
+                    <label for="admin-setup-name" class="form-label">Admin Name</label>
+                    <input type="text" id="admin-setup-name" class="form-input" placeholder="Campus Admin" required />
+                  </div>
+                  <div class="form-field">
+                    <label for="admin-setup-email" class="form-label">Admin Email</label>
+                    <input type="email" id="admin-setup-email" class="form-input" placeholder="admin@saiuniversity.edu.in" required />
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label for="admin-setup-password" class="form-label">Choose Admin Password</label>
+                  <div class="password-wrap">
+                    <input type="password" id="admin-setup-password" class="form-input" placeholder="Minimum 8 characters" required />
+                    <button type="button" class="password-toggle-btn" data-toggle-password="admin-setup-password">Show</button>
+                  </div>
+                </div>
+                <div class="form-field hidden" id="bootstrap-code-field">
+                  <label for="admin-setup-code" class="form-label">Setup Passcode</label>
+                  <input type="password" id="admin-setup-code" class="form-input" placeholder="Enter ADMIN_SETUP_CODE" />
+                </div>
+                <button type="submit" id="bootstrap-submit-btn" class="btn btn-primary" style="width:100%;">Create Admin Account &amp; Sign In</button>
+              </form>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <div class="modal-backdrop" id="forgot-modal" role="dialog" aria-modal="true" aria-labelledby="forgot-modal-title">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h3 class="modal-title" id="forgot-modal-title">Reset Password Assistance</h3>
+          <button type="button" class="btn btn-secondary btn-sm" id="forgot-modal-close">Close</button>
+        </div>
+        <div id="forgot-alert" class="alert hidden"></div>
+        <form id="forgot-form" class="form-grid" style="margin-top:0.75rem;">
+          <div class="form-field">
+            <label for="forgot-email" class="form-label">Registered University Email</label>
+            <input type="email" id="forgot-email" class="form-input" placeholder="name@saiuniversity.edu.in" required />
+          </div>
+          <button type="submit" class="btn btn-primary">Request Assistance</button>
+        </form>
+      </div>
+    </div>
+
+    <script type="module">
+      import { initLoginPage } from '/js/auth.js';
+      initLoginPage();
+    </script>
+  </body>
+</html>

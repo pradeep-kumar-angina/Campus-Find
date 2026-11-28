@@ -1,0 +1,69 @@
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ringBreath {
+  0%, 100% {
+    transform: translate(0, -50%) scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate(0, -50%) scale(1.03);
+    opacity: 1;
+  }
+}
+
+.animate-in {
+  animation: fadeSlideUp 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.concentric-ring {
+  animation: ringBreath 9s ease-in-out infinite;
+}
+
+.concentric-ring.ring-2 { animation-delay: 1.2s; }
+.concentric-ring.ring-3 { animation-delay: 2.4s; }
+.concentric-ring.ring-4 { animation-delay: 3.6s; }
+
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 420ms cubic-bezier(0.16, 1, 0.3, 1), transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-on-scroll.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal-on-scroll {
+    opacity: 1;
+    transform: none;
+  }
+  .cursor-ambient-glow {
+    display: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

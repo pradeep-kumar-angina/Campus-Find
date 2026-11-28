@@ -1,0 +1,6 @@
+{
+  "name": "Campus Lost and Found Portal — Sai University",
+  "description": "Full-stack Campus Lost and Found Portal for Sai University, Chennai featuring an interactive Three.js 3D hero scene, Chart.js analytics, REST API, JWT authentication, and claim recovery workflows.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

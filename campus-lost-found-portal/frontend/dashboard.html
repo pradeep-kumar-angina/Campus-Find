@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard — Sai University Campus Lost and Found Portal</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/dashboard.css" />
+    <link rel="stylesheet" href="/css/animations.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+    <script src="/vendor/chart.js/dist/chart.umd.min.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-bar" id="main-nav-bar">
+        <a href="/index.html" class="brand-link">
+          <img src="/assets/icons/sai-crest.svg" alt="" class="brand-logo" />
+          <span>Sai University</span>
+        </a>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <a href="/index.html" class="nav-link" data-nav="home">Home</a>
+          <a href="/browse-items.html" class="nav-link" data-nav="browse">Browse Items</a>
+          <a href="/report-item.html?type=lost" class="nav-link" data-nav="report-lost">Report Lost</a>
+          <a href="/report-item.html?type=found" class="nav-link" data-nav="report-found">Report Found</a>
+          <a href="/claims.html" class="nav-link" data-nav="claims">My Claims</a>
+          <a href="/index.html#about-us" class="nav-link" data-nav="about">About Us</a>
+        </nav>
+        <div class="nav-actions" id="nav-actions"></div>
+      </div>
+    </header>
+
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="sidebar-top-row">
+          <div class="sidebar-user">
+            <div class="sidebar-user-name" id="sidebar-user-name">Student</div>
+            <div class="sidebar-user-meta" id="sidebar-user-meta">Loading...</div>
+          </div>
+          <button type="button" class="sidebar-collapse-btn" id="sidebar-collapse-btn" aria-label="Toggle sidebar width" aria-expanded="true" title="Collapse sidebar">
+            <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" fill="none" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Dashboard Navigation">
+          <a href="/dashboard.html" class="sidebar-link active">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+            <span>Dashboard</span>
+          </a>
+          <a href="/report-item.html?type=lost" class="sidebar-link">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+            <span>Report Lost</span>
+          </a>
+          <a href="/report-item.html?type=found" class="sidebar-link">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span>Report Found</span>
+          </a>
+          <a href="/claims.html" class="sidebar-link">
+            <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            <span>My Claims</span>
+          </a>
+          <a href="/notifications.html" class="sidebar-link">
+            <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span>Notifications</span>
+          </a>
+          <a href="/profile.html" class="sidebar-link">
+            <svg viewBox="0 0 24 24"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="8" r="4"/></svg>
+            <span>Profile</span>
+          </a>
+          <a href="/admin.html" class="sidebar-link hidden" id="sidebar-admin-link">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5 2 7.5L12 17l-6.5 4 2-7.5L2 9h7z"/></svg>
+            <span>Admin Console</span>
+          </a>
+          <a href="#" class="sidebar-link" data-logout-btn>
+            <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            <span>Logout</span>
+          </a>
+        </nav>
+      </aside>
+
+      <main class="workspace-main">
+        <div class="workspace-header">
+          <div>
+            <p class="section-kicker">STUDENT WORKSPACE</p>
+            <h1 class="workspace-title">Dashboard</h1>
+            <p style="margin:0.25rem 0 0;color:var(--text-secondary);" id="dashboard-welcome">Welcome back!</p>
+          </div>
+          <a href="/report-item.html" class="btn btn-primary">+ Report New Item</a>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Total Reports</div>
+            <div class="kpi-value tabular-nums" id="kpi-total-reports">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Lost Items</div>
+            <div class="kpi-value tabular-nums" id="kpi-lost-items">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Found Items</div>
+            <div class="kpi-value tabular-nums" id="kpi-found-items">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Pending / Approved Claims</div>
+            <div class="kpi-value tabular-nums"><span id="kpi-pending-claims">0</span> / <span id="kpi-approved-claims">0</span></div>
+          </div>
+        </div>
+
+        <div class="charts-grid">
+          <section class="panel-box">
+            <h2 class="panel-box-title">Items Overview</h2>
+            <div class="chart-canvas-wrap">
+              <canvas id="dashboard-overview-chart"></canvas>
+            </div>
+          </section>
+
+          <section class="panel-box">
+            <h2 class="panel-box-title">Recent Activity &amp; Alerts</h2>
+            <div class="activity-list" id="dashboard-recent-activity">
+              <p style="color:var(--text-secondary);">Loading activity...</p>
+            </div>
+          </section>
+        </div>
+
+        <section class="panel-box" style="margin-bottom:1.5rem;">
+          <h2 class="panel-box-title">My Reported Items</h2>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Item Name</th>
+                  <th>Type</th>
+                  <th>Location</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="dashboard-my-reports-body">
+                <tr><td colspan="5">Loading reports...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel-box">
+          <h2 class="panel-box-title">My Submitted Claims</h2>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th>Status</th>
+                  <th>Submitted</th>
+                  <th>Response</th>
+                </tr>
+              </thead>
+              <tbody id="dashboard-my-claims-body">
+                <tr><td colspan="4">Loading claims...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module">
+      import { initDashboardPage } from '/js/dashboard.js';
+      initDashboardPage();
+    </script>
+  </body>
+</html>

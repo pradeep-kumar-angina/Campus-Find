@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Report Item — Sai University Campus Lost and Found Portal</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/dashboard.css" />
+    <link rel="stylesheet" href="/css/animations.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-bar" id="main-nav-bar">
+        <a href="/index.html" class="brand-link">
+          <img src="/assets/icons/sai-crest.svg" alt="" class="brand-logo" />
+          <span>Sai University</span>
+        </a>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <a href="/index.html" class="nav-link" data-nav="home">Home</a>
+          <a href="/browse-items.html" class="nav-link" data-nav="browse">Browse Items</a>
+          <a href="/report-item.html?type=lost" class="nav-link" data-nav="report-lost">Report Lost</a>
+          <a href="/report-item.html?type=found" class="nav-link" data-nav="report-found">Report Found</a>
+          <a href="/claims.html" class="nav-link" data-nav="claims">My Claims</a>
+          <a href="/index.html#about-us" class="nav-link" data-nav="about">About Us</a>
+        </nav>
+        <div class="nav-actions" id="nav-actions"></div>
+      </div>
+    </header>
+
+    <main class="section" style="padding-top:2.75rem;">
+      <div class="container" style="max-width:840px;">
+        <div class="workspace-header">
+          <div>
+            <p class="section-kicker">CAMPUS SUBMISSION</p>
+            <h1 id="report-page-title" class="workspace-title">Report Lost Item</h1>
+            <p style="margin:0.35rem 0 0;color:var(--text-secondary);">Provide accurate item details to trigger automatic duplicate alerts and speed up recovery.</p>
+          </div>
+          <a href="/browse-items.html" class="btn btn-secondary btn-sm">Browse Listings</a>
+        </div>
+
+        <div id="duplicate-alert-box" class="alert alert-warning hidden" style="margin-bottom:1.5rem;">
+          <strong>Possible Existing Matches Detected</strong>
+          <p style="margin:0.35rem 0 0.65rem;font-size:0.86rem;">These campus reports share similar details. Inspect them before creating a duplicate entry:</p>
+          <div id="duplicate-matches-list"></div>
+        </div>
+
+        <section class="glass-card" style="padding:2rem;">
+          <div id="report-alert" class="alert hidden" style="margin-bottom:1.25rem;" role="alert"></div>
+
+          <form id="report-item-form" class="form-grid" enctype="multipart/form-data">
+            <div class="form-field">
+              <span class="form-label">Listing Type</span>
+              <div style="display:flex;gap:1.35rem;flex-wrap:wrap;">
+                <label class="checkbox-label">
+                  <input type="radio" name="listingType" value="lost" checked />
+                  <span>I Lost This Item</span>
+                </label>
+                <label class="checkbox-label">
+                  <input type="radio" name="listingType" value="found" />
+                  <span>I Found This Item</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-field">
+                <label for="item-name" class="form-label">Item Name</label>
+                <input type="text" id="item-name" class="form-input" placeholder="e.g. Black Laptop Backpack" required />
+              </div>
+              <div class="form-field">
+                <label for="item-category" class="form-label">Category</label>
+                <select id="item-category" class="form-select" required></select>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-field">
+                <label for="item-location" class="form-label">Campus Location</label>
+                <select id="item-location" class="form-select" required></select>
+              </div>
+              <div class="form-field">
+                <label for="item-date" class="form-label">Date Lost or Found</label>
+                <input type="date" id="item-date" class="form-input mono" required />
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="item-description" class="form-label">Detailed Description</label>
+              <textarea id="item-description" class="form-textarea" placeholder="Describe color, brand, unique stickers, room number, or contents..." required></textarea>
+            </div>
+
+            <div class="form-field">
+              <label for="item-image" class="form-label">Item Photo (Optional)</label>
+              <input type="file" id="item-image" accept="image/*" class="sr-only" />
+              <label for="item-image" class="upload-dropzone" id="image-dropzone">
+                <div style="font-weight:600;color:var(--text-primary);">Click or drag &amp; drop an image</div>
+                <div class="form-hint" id="image-file-name">PNG, JPG, JPEG, WebP, or AVIF up to 10 MB</div>
+                <img id="image-preview" class="upload-preview-img hidden" alt="Selected item preview" />
+              </label>
+              <div style="margin-top:0.35rem;">
+                <button type="button" id="clear-image-btn" class="btn btn-secondary btn-sm hidden">Remove Photo</button>
+              </div>
+            </div>
+
+            <button type="submit" id="report-submit-btn" class="btn btn-primary">Submit Report</button>
+          </form>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-bottom" style="padding-top:0;">
+          <span>© 2026–2027 Sai University, Chennai · lostandfound@saiuniversity.edu.in</span>
+          <span class="footer-tagline">Lost. Found. Reconnected.</span>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module">
+      import { initReportItemPage } from '/js/items.js';
+      initReportItemPage();
+    </script>
+  </body>
+</html>

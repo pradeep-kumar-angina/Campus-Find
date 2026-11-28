@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register — Sai University Campus Lost and Found Portal</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/auth.css" />
+    <link rel="stylesheet" href="/css/animations.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-bar" id="main-nav-bar">
+        <a href="/index.html" class="brand-link">
+          <img src="/assets/icons/sai-crest.svg" alt="" class="brand-logo" />
+          <span>Sai University</span>
+        </a>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <a href="/index.html" class="nav-link" data-nav="home">Home</a>
+          <a href="/browse-items.html" class="nav-link" data-nav="browse">Browse Items</a>
+          <a href="/report-item.html?type=lost" class="nav-link" data-nav="report-lost">Report Lost</a>
+          <a href="/report-item.html?type=found" class="nav-link" data-nav="report-found">Report Found</a>
+          <a href="/claims.html" class="nav-link" data-nav="claims">My Claims</a>
+          <a href="/index.html#about-us" class="nav-link" data-nav="about">About Us</a>
+        </nav>
+        <div class="nav-actions" id="nav-actions">
+          <a href="/login.html" class="btn btn-secondary btn-sm">Login</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="auth-main">
+      <div class="container auth-split">
+        <section class="auth-visual-panel">
+          <div class="auth-ring r1" aria-hidden="true"></div>
+          <div class="auth-ring r2" aria-hidden="true"></div>
+          <div class="auth-ring r3" aria-hidden="true"></div>
+
+          <div class="auth-visual-content">
+            <p class="section-kicker" style="margin-bottom:0.65rem;">SAI UNIVERSITY · STUDENT ONBOARDING</p>
+            <h1 class="auth-visual-title">Join the Campus Recovery Network.</h1>
+            <p class="auth-visual-subtitle">Create your verified student account to report misplaced items, verify claims, and receive real-time campus notifications.</p>
+          </div>
+
+          <div class="auth-photo-frame">
+            <img src="/assets/images/id-card.jpg" alt="Sai University Student ID Card" referrerpolicy="no-referrer" />
+          </div>
+
+          <div class="auth-highlights">
+            <span>Verified Student ID &amp; university email registration</span>
+            <span>Smart duplicate-item alerts when filing new reports</span>
+            <span>Encrypted passwords with role-based permissions</span>
+          </div>
+        </section>
+
+        <section class="glass-card auth-form-panel">
+          <h2 class="auth-heading">Create Account</h2>
+          <p class="auth-subtext">Register with your Sai University student details.</p>
+
+          <div id="register-alert" class="alert alert-danger hidden" role="alert" style="margin-bottom:1rem;"></div>
+
+          <form id="register-form" class="form-grid" novalidate>
+            <div class="form-field">
+              <label for="reg-name" class="form-label">Full Name</label>
+              <input type="text" id="reg-name" class="form-input" placeholder="e.g. Ananya Venkat" required />
+              <span class="form-error" id="reg-name-error"></span>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-field">
+                <label for="reg-email" class="form-label">University Email</label>
+                <input type="email" id="reg-email" class="form-input" placeholder="name@saiuniversity.edu.in" required />
+                <span class="form-error" id="reg-email-error"></span>
+              </div>
+              <div class="form-field">
+                <label for="reg-student-id" class="form-label">Student ID</label>
+                <input type="text" id="reg-student-id" class="form-input mono" placeholder="SU2026CSE001" required />
+                <span class="form-error" id="reg-student-error"></span>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="reg-phone" class="form-label">Phone Number</label>
+              <input type="tel" id="reg-phone" class="form-input" placeholder="+91 98400 00000" required />
+              <span class="form-error" id="reg-phone-error"></span>
+            </div>
+
+            <div class="form-field">
+              <label for="reg-password" class="form-label">Password</label>
+              <div class="password-wrap">
+                <input type="password" id="reg-password" class="form-input" placeholder="Minimum 8 characters" required />
+                <button type="button" class="password-toggle-btn" data-toggle-password="reg-password">Show</button>
+              </div>
+              <div class="strength-meter"><div class="strength-bar" id="password-strength-bar"></div></div>
+              <span class="form-hint" id="password-strength-text">Use uppercase, lowercase, numbers &amp; symbols</span>
+              <span class="form-error" id="reg-password-error"></span>
+            </div>
+
+            <div class="form-field">
+              <label for="reg-confirm-password" class="form-label">Confirm Password</label>
+              <div class="password-wrap">
+                <input type="password" id="reg-confirm-password" class="form-input" placeholder="Re-enter password" required />
+                <button type="button" class="password-toggle-btn" data-toggle-password="reg-confirm-password">Show</button>
+              </div>
+              <span class="form-error" id="reg-confirm-error"></span>
+            </div>
+
+            <button type="submit" id="register-submit-btn" class="btn btn-primary" style="width:100%;">Create Account</button>
+          </form>
+
+          <p style="margin:1.25rem 0 0;text-align:center;color:var(--text-secondary);font-size:0.9rem;">
+            Already registered? <a href="/login.html" class="auth-link">Sign in here</a>
+          </p>
+        </section>
+      </div>
+    </main>
+
+    <script type="module">
+      import { initRegisterPage } from '/js/auth.js';
+      initRegisterPage();
+    </script>
+  </body>
+</html>

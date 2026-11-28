@@ -1,0 +1,19 @@
+{
+  "id": "sai-university-lost-found-env",
+  "name": "Campus Lost & Found — Local / Render",
+  "values": [
+    { "key": "baseUrl", "value": "http://localhost:3000/api", "enabled": true },
+    { "key": "studentEmail", "value": "karthik.rajan@saiuniversity.edu.in", "enabled": true },
+    { "key": "studentPassword", "value": "SecurePass@2026", "enabled": true },
+    { "key": "adminEmail", "value": "admin@saiuniversity.edu.in", "enabled": true },
+    { "key": "adminPassword", "value": "Admin@12345", "enabled": true },
+    { "key": "studentToken", "value": "", "enabled": true },
+    { "key": "secondStudentToken", "value": "", "enabled": true },
+    { "key": "adminToken", "value": "", "enabled": true },
+    { "key": "createdItemId", "value": "", "enabled": true },
+    { "key": "deletableItemId", "value": "", "enabled": true },
+    { "key": "createdClaimId", "value": "", "enabled": true },
+    { "key": "secondClaimId", "value": "", "enabled": true }
+  ],
+  "_postman_variable_scope": "environment"
+}

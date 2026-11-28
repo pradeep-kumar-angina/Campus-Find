@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Campus Lost and Found Portal — Sai University, Chennai</title>
+    <meta name="description" content="Official Campus Lost and Found Portal for Sai University, Chennai. Report lost or found belongings, verify ownership claims, and reconnect on campus." />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/animations.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "/vendor/three/build/three.module.js",
+          "three/addons/": "/vendor/three/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-bar" id="main-nav-bar">
+        <a href="/index.html" class="brand-link">
+          <img src="/assets/icons/sai-crest.svg" alt="" class="brand-logo" />
+          <span>Sai University</span>
+        </a>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <a href="/index.html" class="nav-link" data-nav="home">Home</a>
+          <a href="/browse-items.html" class="nav-link" data-nav="browse">Browse Items</a>
+          <a href="/report-item.html?type=lost" class="nav-link" data-nav="report-lost">Report Lost</a>
+          <a href="/report-item.html?type=found" class="nav-link" data-nav="report-found">Report Found</a>
+          <a href="/claims.html" class="nav-link" data-nav="claims">My Claims</a>
+          <a href="/index.html#about-us" class="nav-link" data-nav="about">About Us</a>
+        </nav>
+        <div class="nav-actions" id="nav-actions">
+          <a href="/login.html" class="btn btn-secondary btn-sm">Login</a>
+          <a href="/register.html" class="btn btn-primary btn-sm">Register</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero-section">
+        <div class="concentric-backdrop" aria-hidden="true">
+          <div class="concentric-ring ring-1"></div>
+          <div class="concentric-ring ring-2"></div>
+          <div class="concentric-ring ring-3"></div>
+          <div class="concentric-ring ring-4"></div>
+        </div>
+
+        <div class="container hero-grid">
+          <div class="animate-in">
+            <p class="hero-kicker">SAI UNIVERSITY · CAMPUS COMMUNITY</p>
+            <h1 class="hero-title">
+              LOST SOMETHING?
+              <span class="hero-title-muted">LET'S FIND IT.</span>
+            </h1>
+            <p class="hero-subtitle">
+              A smarter way to reconnect with your lost belongings. Report, discover and recover missing items across the Sai University campus through one secure platform.
+            </p>
+
+            <div class="hero-actions">
+              <a href="/browse-items.html" class="btn btn-primary btn-lg">EXPLORE ITEMS</a>
+              <a href="/report-item.html" class="btn btn-secondary btn-lg">REPORT AN ITEM</a>
+            </div>
+
+            <form class="hero-search-inline" id="hero-search-form" role="search">
+              <label for="hero-search-input" class="sr-only">Search lost or found items</label>
+              <input
+                type="search"
+                id="hero-search-input"
+                class="hero-search-input"
+                placeholder="Search backpack, headphones, ID card, library..."
+              />
+              <button type="submit" class="btn btn-accent btn-sm">Search</button>
+            </form>
+          </div>
+
+          <div class="hero-canvas-wrap" aria-label="Interactive 3D showcase of campus belongings">
+            <div id="hero-three-container"></div>
+            <div class="hero-scene-caption" id="hero-scene-caption">
+              Interactive 3D Showcase · Click any item to filter campus listings
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-secondary reveal-on-scroll" id="statistics">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="section-kicker">LIVE CAMPUS LEDGER</p>
+              <h2 class="section-title">Campus Recovery Snapshot</h2>
+              <p class="section-subtitle">Real-time item counts tracked directly from verified Sai University listings.</p>
+            </div>
+          </div>
+
+          <div class="stats-grid-4">
+            <article class="stat-card-dark">
+              <div class="stat-card-top">
+                <span class="stat-label-muted">Total Reported Items</span>
+                <svg class="stat-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/></svg>
+              </div>
+              <div class="stat-value-lg tabular-nums" id="section-stat-total">0</div>
+            </article>
+
+            <article class="stat-card-dark">
+              <div class="stat-card-top">
+                <span class="stat-label-muted">Lost Items</span>
+                <svg class="stat-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              </div>
+              <div class="stat-value-lg tabular-nums" id="section-stat-lost">0</div>
+            </article>
+
+            <article class="stat-card-dark">
+              <div class="stat-card-top">
+                <span class="stat-label-muted">Found Items</span>
+                <svg class="stat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <div class="stat-value-lg tabular-nums" id="section-stat-found">0</div>
+            </article>
+
+            <article class="stat-card-dark">
+              <div class="stat-card-top">
+                <span class="stat-label-muted">Successfully Recovered Items</span>
+                <svg class="stat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </div>
+              <div class="stat-value-lg tabular-nums" id="section-stat-returned">0</div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section reveal-on-scroll">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="section-kicker">RECENT REPORTS</p>
+              <h2 class="section-title">Recently Reported Lost Items</h2>
+              <p class="section-subtitle">Help fellow Sai University students reconnect with misplaced belongings.</p>
+            </div>
+            <a href="/browse-items.html?type=lost" class="btn btn-secondary btn-sm">View All Lost</a>
+          </div>
+          <div class="items-grid" id="recent-lost-grid">
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-secondary reveal-on-scroll">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="section-kicker">CAMPUS TURNED-IN</p>
+              <h2 class="section-title">Recently Reported Found Items</h2>
+              <p class="section-subtitle">Browse belongings turned in across lecture halls, libraries, laboratories, and hostels.</p>
+            </div>
+            <a href="/browse-items.html?type=found" class="btn btn-secondary btn-sm">View All Found</a>
+          </div>
+          <div class="items-grid" id="recent-found-grid">
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section reveal-on-scroll" id="categories">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="section-kicker">QUICK FILTERING</p>
+              <h2 class="section-title">Browse by Category</h2>
+              <p class="section-subtitle">Jump directly to active campus listings sorted by belonging type.</p>
+            </div>
+          </div>
+          <div class="categories-grid" id="home-categories-grid"></div>
+        </div>
+      </section>
+
+      <section class="section section-secondary reveal-on-scroll" id="about-us">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="section-kicker">ABOUT THE PORTAL</p>
+              <h2 class="section-title">How Sai University Recovers Lost Belongings</h2>
+              <p class="section-subtitle">Built for the School of Computing and Data Science (2026–2027) with verified identity checks, duplicate-alert matching, and transparent claim moderation.</p>
+            </div>
+          </div>
+
+          <div class="steps-grid" style="margin-bottom:2.75rem;">
+            <article class="step-card">
+              <div class="step-num">01 · REPORT</div>
+              <h3 class="step-title">Submit a Lost or Found Listing</h3>
+              <p class="step-text">Log item details, campus building, date, and optional photo. Automated duplicate alerts immediately highlight potential matches.</p>
+            </article>
+            <article class="step-card">
+              <div class="step-num">02 · VERIFY</div>
+              <h3 class="step-title">Submit Ownership Proof</h3>
+              <p class="step-text">Claimants provide serial numbers, identifying stickers, or contents so finders and campus admins can confirm true ownership.</p>
+            </article>
+            <article class="step-card">
+              <div class="step-num">03 · RECONNECT</div>
+              <h3 class="step-title">Collect &amp; Close the Case</h3>
+              <p class="step-text">Once approved, receive an instant notification with handover instructions and mark the item as Returned in the campus ledger.</p>
+            </article>
+          </div>
+
+          <div class="cta-banner">
+            <div>
+              <h2 style="margin:0 0 0.45rem;font-family:var(--font-display);color:var(--text-primary);">Found an unattended item on campus?</h2>
+              <p style="margin:0;color:var(--text-secondary);">Post a found listing in under a minute and help return it safely to its rightful owner.</p>
+            </div>
+            <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+              <a href="/report-item.html?type=found" class="btn btn-primary">Report Found Item</a>
+              <a href="/browse-items.html" class="btn btn-secondary">Browse All Listings</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-top">
+          <div>
+            <a href="/index.html" class="brand-link" style="margin-bottom:0.75rem;">
+              <img src="/assets/icons/sai-crest.svg" alt="" class="brand-logo" />
+              <span>Sai University · Lost &amp; Found</span>
+            </a>
+            <p style="margin:0;max-width:34ch;">
+              Official Campus Lost and Found Portal for Sai University, Chennai — School of Computing and Data Science (2026–2027).
+            </p>
+          </div>
+
+          <div>
+            <h3 class="footer-heading">Navigation</h3>
+            <div class="footer-nav-list">
+              <a href="/index.html">Home</a>
+              <a href="/browse-items.html">Browse Items</a>
+              <a href="/report-item.html?type=lost">Report Lost</a>
+              <a href="/report-item.html?type=found">Report Found</a>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="footer-heading">Account &amp; Claims</h3>
+            <div class="footer-nav-list">
+              <a href="/claims.html">My Claims</a>
+              <a href="/dashboard.html">Student Dashboard</a>
+              <a href="/login.html?mode=admin">Admin Console Login</a>
+              <a href="/api/download-project">Download Project ZIP</a>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="footer-heading">Contact &amp; Privacy</h3>
+            <div class="footer-nav-list">
+              <span>lostandfound@saiuniversity.edu.in</span>
+              <span>One Campus, OMR, Chennai</span>
+              <span>Verified student-ID claim privacy</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© 2026–2027 Sai University, Chennai. All rights reserved.</span>
+          <span class="footer-tagline">Lost. Found. Reconnected.</span>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module">
+      import { initHomePage } from '/js/main.js';
+      initHomePage();
+    </script>
+  </body>
+</html>

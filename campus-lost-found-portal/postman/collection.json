@@ -1,0 +1,362 @@
+{
+  "info": {
+    "name": "Sai University Campus Lost & Found Portal API",
+    "_postman_id": "745a9fa0-7082-41a6-87aa-6bdf5fd6b664",
+    "description": "Complete 16-case Postman test suite covering authentication, CRUD, search/filtering, duplicate prevention, claim workflow, and role-based admin authorization.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000/api" },
+    { "key": "studentToken", "value": "" },
+    { "key": "secondStudentToken", "value": "" },
+    { "key": "adminToken", "value": "" },
+    { "key": "createdItemId", "value": "" },
+    { "key": "deletableItemId", "value": "" },
+    { "key": "createdClaimId", "value": "" },
+    { "key": "secondClaimId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "01. Successful User Registration",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+              "const json = pm.response.json();",
+              "if (json.token) pm.collectionVariables.set('studentToken', json.token);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/auth/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Karthik Rajan\",\n  \"email\": \"karthik.rajan@saiuniversity.edu.in\",\n  \"studentId\": \"SU2026CSE101\",\n  \"phone\": \"+91 98401 55001\",\n  \"password\": \"SecurePass@2026\"\n}"
+        }
+      }
+    },
+    {
+      "name": "02. Duplicate Email Registration (Expected 409)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": ["pm.test('Status is 409', () => pm.response.to.have.status(409));"]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/auth/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Karthik Duplicate\",\n  \"email\": \"karthik.rajan@saiuniversity.edu.in\",\n  \"studentId\": \"SU2026CSE102\",\n  \"phone\": \"+91 98401 55002\",\n  \"password\": \"SecurePass@2026\"\n}"
+        }
+      }
+    },
+    {
+      "name": "03. Successful Login",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+              "const json = pm.response.json();",
+              "if (json.token) pm.collectionVariables.set('studentToken', json.token);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"karthik.rajan@saiuniversity.edu.in\",\n  \"password\": \"SecurePass@2026\"\n}"
+        }
+      }
+    },
+    {
+      "name": "04. Login With Incorrect Password (Expected 401)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": ["pm.test('Status is 401', () => pm.response.to.have.status(401));"]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"karthik.rajan@saiuniversity.edu.in\",\n  \"password\": \"WrongPassword123\"\n}"
+        }
+      }
+    },
+    {
+      "name": "05. Unauthorized Access Without Token (Expected 401)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": ["pm.test('Status is 401', () => pm.response.to.have.status(401));"]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/users/dashboard"
+      }
+    },
+    {
+      "name": "06. Create Lost Item",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+              "const json = pm.response.json();",
+              "if (json.item && json.item.id) pm.collectionVariables.set('createdItemId', json.item.id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{studentToken}}" }
+        ],
+        "url": "{{baseUrl}}/items",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"itemName\": \"Blue Dell Laptop Charger 65W\",\n  \"category\": \"Electronics\",\n  \"description\": \"Left my 65W USB-C Dell charger plugged into desk 12 in Computer Lab 1.\",\n  \"listingType\": \"lost\",\n  \"campusLocation\": \"Computer Lab 1\",\n  \"dateLostOrFound\": \"2026-11-28\"\n}"
+        }
+      }
+    },
+    {
+      "name": "07. Retrieve All Items",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": ["pm.test('Status is 200', () => pm.response.to.have.status(200));"]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/items?page=1&limit=9&sort=newest"
+      }
+    },
+    {
+      "name": "08. Retrieve Particular Item",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": ["pm.test('Status is 200', () => pm.response.to.have.status(200));"]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/items/{{createdItemId}}"
+      }
+    },
+    {
+      "name": "09. Search and Filter Items",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": ["pm.test('Status is 200', () => pm.response.to.have.status(200));"]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/items?search=Laptop&category=Electronics&location=Computer%20Lab%201&type=lost&date=2026-11-28"
+      }
+    },
+    {
+      "name": "10. Update Own Item",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": ["pm.test('Status is 200', () => pm.response.to.have.status(200));"]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{studentToken}}" }
+        ],
+        "url": "{{baseUrl}}/items/{{createdItemId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"itemName\": \"Blue Dell USB-C Laptop Charger 65W\",\n  \"description\": \"Updated: Left near socket 12 in Computer Lab 1 with velcro cable tie.\"\n}"
+        }
+      }
+    },
+    {
+      "name": "11. Submit Claim (Second Student)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+              "const json = pm.response.json();",
+              "if (json.claim && json.claim.id) pm.collectionVariables.set('createdClaimId', json.claim.id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{secondStudentToken}}" }
+        ],
+        "url": "{{baseUrl}}/claims",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"itemId\": \"{{createdItemId}}\",\n  \"description\": \"Found this charger under desk 12 and submitted verification match.\",\n  \"verificationDetails\": \"Serial tag ends with 994B and has blue velcro wrap.\"\n}"
+        }
+      }
+    },
+    {
+      "name": "12. Prevent Duplicate Claim (Expected 409)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": ["pm.test('Status is 409', () => pm.response.to.have.status(409));"]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{secondStudentToken}}" }
+        ],
+        "url": "{{baseUrl}}/claims",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"itemId\": \"{{createdItemId}}\",\n  \"description\": \"Duplicate attempt for the same item.\",\n  \"verificationDetails\": \"Serial tag ends with 994B.\"\n}"
+        }
+      }
+    },
+    {
+      "name": "13. Normal User Blocked From Admin API (Expected 403)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": ["pm.test('Status is 403', () => pm.response.to.have.status(403));"]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{studentToken}}" }],
+        "url": "{{baseUrl}}/admin/analytics"
+      }
+    },
+    {
+      "name": "14. Approve Claim as Admin",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": ["pm.test('Status is 200', () => pm.response.to.have.status(200));"]
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+        ],
+        "url": "{{baseUrl}}/claims/{{createdClaimId}}/review",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"Approved\",\n  \"adminResponse\": \"Verified against serial tag 994B.\"\n}"
+        }
+      }
+    },
+    {
+      "name": "15. Reject Claim as Admin",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": ["pm.test('Status is 200', () => pm.response.to.have.status(200));"]
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+        ],
+        "url": "{{baseUrl}}/claims/{{secondClaimId}}/review",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"Rejected\",\n  \"adminResponse\": \"Verification details did not match item record.\"\n}"
+        }
+      }
+    },
+    {
+      "name": "16. Delete Authorized User Item",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": ["pm.test('Status is 200', () => pm.response.to.have.status(200));"]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [{ "key": "Authorization", "value": "Bearer {{studentToken}}" }],
+        "url": "{{baseUrl}}/items/{{deletableItemId}}"
+      }
+    }
+  ]
+}

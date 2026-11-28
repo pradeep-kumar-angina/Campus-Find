@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Browse Items — Sai University Campus Lost and Found Portal</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/animations.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-bar" id="main-nav-bar">
+        <a href="/index.html" class="brand-link">
+          <img src="/assets/icons/sai-crest.svg" alt="" class="brand-logo" />
+          <span>Sai University</span>
+        </a>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <a href="/index.html" class="nav-link" data-nav="home">Home</a>
+          <a href="/browse-items.html" class="nav-link" data-nav="browse">Browse Items</a>
+          <a href="/report-item.html?type=lost" class="nav-link" data-nav="report-lost">Report Lost</a>
+          <a href="/report-item.html?type=found" class="nav-link" data-nav="report-found">Report Found</a>
+          <a href="/claims.html" class="nav-link" data-nav="claims">My Claims</a>
+          <a href="/index.html#about-us" class="nav-link" data-nav="about">About Us</a>
+        </nav>
+        <div class="nav-actions" id="nav-actions"></div>
+      </div>
+    </header>
+
+    <main class="section" style="padding-top:2.75rem;">
+      <div class="container">
+        <div class="section-header" style="margin-bottom:1.5rem;">
+          <div>
+            <p class="section-kicker">CAMPUS ITEM GALLERY</p>
+            <h1 class="section-title">Browse Campus Listings</h1>
+            <p class="section-subtitle" id="browse-results-summary">Loading campus reports...</p>
+          </div>
+          <a href="/report-item.html" class="btn btn-primary btn-sm">+ Report Item</a>
+        </div>
+
+        <form id="browse-search-form" class="hero-search-inline" style="max-width:100%;margin-top:0;margin-bottom:1.35rem;" role="search">
+          <label for="browse-search-input" class="sr-only">Search items</label>
+          <input type="search" id="browse-search-input" class="hero-search-input" placeholder="Search by item name, keyword, or campus location..." />
+          <button type="submit" class="btn btn-primary btn-sm">Search</button>
+        </form>
+
+        <div class="category-pills-row" role="tablist" aria-label="Filter by category">
+          <button type="button" class="filter-tab-btn active" data-filter-category="All">All Categories</button>
+          <button type="button" class="filter-tab-btn" data-filter-category="Electronics">Electronics</button>
+          <button type="button" class="filter-tab-btn" data-filter-category="Bags">Bags</button>
+          <button type="button" class="filter-tab-btn" data-filter-category="Books">Books</button>
+          <button type="button" class="filter-tab-btn" data-filter-category="Identity cards">Identity Cards</button>
+          <button type="button" class="filter-tab-btn" data-filter-category="Accessories">Accessories</button>
+        </div>
+
+        <div class="browse-layout">
+          <aside class="filter-panel" aria-label="Listing Filters">
+            <div>
+              <h2 class="filter-group-title">Listing Type</h2>
+              <div class="segmented-control">
+                <button type="button" class="segmented-btn active" data-filter-type="All">All</button>
+                <button type="button" class="segmented-btn" data-filter-type="lost">Lost</button>
+                <button type="button" class="segmented-btn" data-filter-type="found">Found</button>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="browse-category-select" class="filter-group-title">Category</label>
+              <select id="browse-category-select" class="form-select"></select>
+            </div>
+
+            <div class="form-field">
+              <label for="browse-location-select" class="filter-group-title">Campus Location</label>
+              <select id="browse-location-select" class="form-select"></select>
+            </div>
+
+            <div class="form-field">
+              <label for="browse-date-input" class="filter-group-title">Reported Date</label>
+              <input type="date" id="browse-date-input" class="form-input mono" />
+            </div>
+
+            <div class="form-field">
+              <label for="browse-sort-select" class="filter-group-title">Sort Order</label>
+              <select id="browse-sort-select" class="form-select">
+                <option value="newest">Newest First</option>
+                <option value="oldest">Oldest First</option>
+              </select>
+            </div>
+
+            <button type="button" id="reset-filters-sidebar-btn" class="btn btn-secondary btn-sm">Reset All Filters</button>
+          </aside>
+
+          <div>
+            <div class="items-grid" id="browse-items-grid">
+              <div class="skeleton-card"></div>
+              <div class="skeleton-card"></div>
+              <div class="skeleton-card"></div>
+            </div>
+            <div class="pagination" id="browse-pagination"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-bottom" style="padding-top:0;">
+          <span>© 2026–2027 Sai University, Chennai · lostandfound@saiuniversity.edu.in</span>
+          <span class="footer-tagline">Lost. Found. Reconnected.</span>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module">
+      import { initBrowsePage } from '/js/items.js';
+      initBrowsePage();
+    </script>
+  </body>
+</html>

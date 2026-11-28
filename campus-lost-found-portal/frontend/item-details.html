@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Item Details — Sai University Campus Lost and Found Portal</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/animations.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-bar" id="main-nav-bar">
+        <a href="/index.html" class="brand-link">
+          <img src="/assets/icons/sai-crest.svg" alt="" class="brand-logo" />
+          <span>Sai University</span>
+        </a>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <a href="/index.html" class="nav-link" data-nav="home">Home</a>
+          <a href="/browse-items.html" class="nav-link" data-nav="browse">Browse Items</a>
+          <a href="/report-item.html?type=lost" class="nav-link" data-nav="report-lost">Report Lost</a>
+          <a href="/report-item.html?type=found" class="nav-link" data-nav="report-found">Report Found</a>
+          <a href="/claims.html" class="nav-link" data-nav="claims">My Claims</a>
+          <a href="/index.html#about-us" class="nav-link" data-nav="about">About Us</a>
+        </nav>
+        <div class="nav-actions" id="nav-actions"></div>
+      </div>
+    </header>
+
+    <main class="section" style="padding-top:2.75rem;">
+      <div class="container">
+        <div id="item-details-root">
+          <div class="skeleton-card" style="height:400px;"></div>
+        </div>
+
+        <section style="margin-top:3.5rem;">
+          <h2 class="section-title" style="margin-bottom:1.25rem;">Similar Items in This Category</h2>
+          <div class="items-grid" id="similar-items-grid"></div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Claim Submission Modal -->
+    <div class="modal-backdrop" id="claim-modal" role="dialog" aria-modal="true" aria-labelledby="claim-modal-title">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h3 class="modal-title" id="claim-modal-title">Submit Ownership Claim</h3>
+          <button type="button" class="btn btn-secondary btn-sm" id="claim-modal-close">Close</button>
+        </div>
+        <div id="claim-modal-alert" class="alert alert-danger hidden" style="margin-bottom:1rem;"></div>
+        <form id="claim-submit-form" class="form-grid">
+          <div class="form-field">
+            <label for="claim-description" class="form-label">Why does this item belong to you?</label>
+            <textarea id="claim-description" class="form-textarea" placeholder="Explain when and where you lost or matched this item..." required></textarea>
+          </div>
+          <div class="form-field">
+            <label for="claim-verification" class="form-label">Verification Details</label>
+            <textarea id="claim-verification" class="form-textarea" placeholder="Provide serial numbers, unique scratches, wallpaper, or items inside..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Submit Verification Claim</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Edit Listing Modal -->
+    <div class="modal-backdrop" id="edit-item-modal" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h3 class="modal-title" id="edit-modal-title">Edit Item Report</h3>
+          <button type="button" class="btn btn-secondary btn-sm" id="edit-modal-close">Close</button>
+        </div>
+        <form id="edit-item-form" class="form-grid">
+          <div class="form-field">
+            <label for="edit-item-name" class="form-label">Item Name</label>
+            <input type="text" id="edit-item-name" class="form-input" required />
+          </div>
+          <div class="form-field">
+            <label for="edit-item-location" class="form-label">Campus Location</label>
+            <input type="text" id="edit-item-location" class="form-input" required />
+          </div>
+          <div class="form-field">
+            <label for="edit-item-desc" class="form-label">Description</label>
+            <textarea id="edit-item-desc" class="form-textarea" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </form>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-bottom" style="padding-top:0;">
+          <span>© 2026–2027 Sai University, Chennai · lostandfound@saiuniversity.edu.in</span>
+          <span class="footer-tagline">Lost. Found. Reconnected.</span>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module">
+      import { initItemDetailsPage } from '/js/items.js';
+      initItemDetailsPage();
+    </script>
+  </body>
+</html>

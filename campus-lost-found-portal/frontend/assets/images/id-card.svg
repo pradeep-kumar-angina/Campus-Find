@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <rect width="400" height="300" fill="#0A1022"/>
+  <radialGradient id="g1" cx="50%" cy="45%" r="55%">
+    <stop offset="0%" stop-color="#4F46E5" stop-opacity="0.32"/>
+    <stop offset="100%" stop-color="#0A1022" stop-opacity="0"/>
+  </radialGradient>
+  <rect width="400" height="300" fill="url(#g1)"/>
+  <path d="M185 20L200 72L215 20" stroke="#7C3AED" stroke-width="10" stroke-linecap="round"/>
+  <rect x="188" y="68" width="24" height="16" rx="4" fill="#94A3B8"/>
+  <rect x="105" y="84" width="190" height="140" rx="14" fill="#111C3A" stroke="#6366F1" stroke-width="2.5"/>
+  <rect x="123" y="104" width="48" height="58" rx="8" fill="#1E293B" stroke="#475569"/>
+  <circle cx="147" cy="124" r="10" fill="#94A3B8"/>
+  <path d="M132 152C132 143 162 143 162 152" fill="#94A3B8"/>
+  <rect x="184" y="108" width="90" height="12" rx="4" fill="#818CF8"/>
+  <rect x="184" y="130" width="68" height="8" rx="3" fill="#CBD5E1" fill-opacity="0.7"/>
+  <rect x="184" y="146" width="54" height="8" rx="3" fill="#94A3B8" fill-opacity="0.5"/>
+  <rect x="123" y="180" width="152" height="24" rx="4" fill="#0F172A" stroke="#334155"/>
+  <path d="M133 186V198M141 186V198M146 186V198M154 186V198M161 186V198M170 186V198M178 186V198M185 186V198M194 186V198M204 186V198M212 186V198M221 186V198M230 186V198M241 186V198M250 186V198M261 186V198" stroke="#94A3B8" stroke-width="2"/>
+</svg>

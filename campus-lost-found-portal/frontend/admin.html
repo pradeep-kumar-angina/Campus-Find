@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Console — Sai University Campus Lost and Found Portal</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/dashboard.css" />
+    <link rel="stylesheet" href="/css/animations.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+    <script src="/vendor/chart.js/dist/chart.umd.min.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-bar" id="main-nav-bar">
+        <a href="/index.html" class="brand-link">
+          <img src="/assets/icons/sai-crest.svg" alt="" class="brand-logo" />
+          <span>Sai University</span>
+        </a>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <a href="/index.html" class="nav-link" data-nav="home">Home</a>
+          <a href="/browse-items.html" class="nav-link" data-nav="browse">Browse Items</a>
+          <a href="/report-item.html?type=lost" class="nav-link" data-nav="report-lost">Report Lost</a>
+          <a href="/report-item.html?type=found" class="nav-link" data-nav="report-found">Report Found</a>
+          <a href="/claims.html" class="nav-link" data-nav="claims">My Claims</a>
+          <a href="/index.html#about-us" class="nav-link" data-nav="about">About Us</a>
+        </nav>
+        <div class="nav-actions" id="nav-actions"></div>
+      </div>
+    </header>
+
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="sidebar-top-row">
+          <div class="sidebar-user">
+            <div class="sidebar-user-name" id="sidebar-user-name">Administrator</div>
+            <div class="sidebar-user-meta" id="sidebar-user-meta">Admin Role</div>
+          </div>
+          <button type="button" class="sidebar-collapse-btn" id="sidebar-collapse-btn" aria-label="Toggle sidebar width" aria-expanded="true" title="Collapse sidebar">
+            <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" fill="none" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Admin Navigation">
+          <a href="/admin.html" class="sidebar-link active">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5 2 7.5L12 17l-6.5 4 2-7.5L2 9h7z"/></svg>
+            <span>Admin Console</span>
+          </a>
+          <a href="/dashboard.html" class="sidebar-link">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+            <span>User Dashboard</span>
+          </a>
+          <a href="/claims.html" class="sidebar-link">
+            <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            <span>Claims</span>
+          </a>
+          <a href="/notifications.html" class="sidebar-link">
+            <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span>Notifications</span>
+          </a>
+          <a href="/profile.html" class="sidebar-link">
+            <svg viewBox="0 0 24 24"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="8" r="4"/></svg>
+            <span>Profile</span>
+          </a>
+          <a href="#" class="sidebar-link" data-logout-btn>
+            <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            <span>Logout</span>
+          </a>
+        </nav>
+      </aside>
+
+      <main class="workspace-main">
+        <div class="workspace-header">
+          <div>
+            <p class="section-kicker">MODERATION &amp; ANALYTICS</p>
+            <h1 class="workspace-title">Administrator Console</h1>
+            <p style="margin:0.25rem 0 0;color:var(--text-secondary);">Live campus recovery analytics, claim moderation, listing oversight, and user management.</p>
+          </div>
+          <a href="/api/download-project" class="btn btn-secondary btn-sm">Download Project ZIP</a>
+        </div>
+
+        <div class="kpi-grid" style="grid-template-columns:repeat(5, minmax(0, 1fr));">
+          <div class="kpi-card">
+            <div class="kpi-label">Registered Users</div>
+            <div class="kpi-value tabular-nums" id="admin-kpi-users">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Lost Items</div>
+            <div class="kpi-value tabular-nums" id="admin-kpi-lost">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Found Items</div>
+            <div class="kpi-value tabular-nums" id="admin-kpi-found">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Pending Claims</div>
+            <div class="kpi-value tabular-nums" id="admin-kpi-pending">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Returned Items</div>
+            <div class="kpi-value tabular-nums" id="admin-kpi-returned">0</div>
+          </div>
+        </div>
+
+        <div class="charts-grid">
+          <section class="panel-box">
+            <h2 class="panel-box-title">Lost vs Found Items</h2>
+            <div class="chart-canvas-wrap"><canvas id="chart-lost-found"></canvas></div>
+          </section>
+          <section class="panel-box">
+            <h2 class="panel-box-title">Items by Category</h2>
+            <div class="chart-canvas-wrap"><canvas id="chart-categories"></canvas></div>
+          </section>
+          <section class="panel-box">
+            <h2 class="panel-box-title">Claims by Status</h2>
+            <div class="chart-canvas-wrap"><canvas id="chart-claims-status"></canvas></div>
+          </section>
+          <section class="panel-box">
+            <h2 class="panel-box-title">Monthly Reports &amp; Returns</h2>
+            <div class="chart-canvas-wrap"><canvas id="chart-monthly"></canvas></div>
+          </section>
+        </div>
+
+        <section class="panel-box" style="margin-bottom:1.5rem;">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:1rem;">
+            <h2 class="panel-box-title" style="margin:0;">Review Claims</h2>
+            <div class="segmented-control" style="grid-template-columns:repeat(4, auto);">
+              <button type="button" class="segmented-btn active" data-admin-claim-filter="All">All</button>
+              <button type="button" class="segmented-btn" data-admin-claim-filter="Pending">Pending</button>
+              <button type="button" class="segmented-btn" data-admin-claim-filter="Approved">Approved</button>
+              <button type="button" class="segmented-btn" data-admin-claim-filter="Rejected">Rejected</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th>Claimant</th>
+                  <th>Verification Details</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="admin-claims-body">
+                <tr><td colspan="5">Loading claims...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel-box" style="margin-bottom:1.5rem;">
+          <h2 class="panel-box-title">Manage Listings</h2>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Item Name</th>
+                  <th>Type</th>
+                  <th>Category</th>
+                  <th>Location</th>
+                  <th>Status</th>
+                  <th>Moderation</th>
+                </tr>
+              </thead>
+              <tbody id="admin-items-body">
+                <tr><td colspan="6">Loading listings...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <div class="charts-grid">
+          <section class="panel-box">
+            <h2 class="panel-box-title">Manage Registered Users</h2>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Student ID</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-users-body">
+                  <tr><td colspan="6">Loading users...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="panel-box">
+            <h2 class="panel-box-title">Campus Locations</h2>
+            <form id="add-location-form" style="display:flex;gap:0.5rem;margin-bottom:1rem;flex-wrap:wrap;">
+              <input type="text" id="new-loc-name" class="form-input" placeholder="New location name" style="flex:1;min-width:160px;" required />
+              <input type="text" id="new-loc-code" class="form-input" placeholder="Code (e.g. BLK-C)" style="width:130px;" />
+              <button type="submit" class="btn btn-primary btn-sm">Add</button>
+            </form>
+            <div id="admin-locations-list">Loading locations...</div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <!-- Destructive Action Confirmation Modal -->
+    <div class="modal-backdrop" id="admin-confirm-modal" role="dialog" aria-modal="true" aria-labelledby="admin-confirm-title">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h3 class="modal-title" id="admin-confirm-title">Confirm Action</h3>
+        </div>
+        <p id="admin-confirm-message" style="margin:0 0 1.5rem;color:var(--text-secondary);"></p>
+        <div style="display:flex;justify-content:flex-end;gap:0.75rem;">
+          <button type="button" class="btn btn-secondary btn-sm" id="admin-confirm-cancel">Cancel</button>
+          <button type="button" class="btn btn-danger btn-sm" id="admin-confirm-ok">Confirm</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module">
+      import { initAdminPage } from '/js/admin.js';
+      initAdminPage();
+    </script>
+  </body>
+</html>

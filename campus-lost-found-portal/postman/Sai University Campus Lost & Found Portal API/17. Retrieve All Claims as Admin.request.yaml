@@ -1,0 +1,5 @@
+$kind: http-request
+description: ""
+url: https://campus-find-t5ge.onrender.com/api/admin/claims
+method: GET
+order: 17000

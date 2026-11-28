@@ -1,0 +1,20 @@
+$kind: http-request
+url: https://campus-find-t5ge.onrender.com/api/auth/login
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "email": "suhaas.sarabu@gmail.com",
+      "password": "Pradeep@2008"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status is 200', () => pm.response.to.have.status(200));
+      const json = pm.response.json();
+      if (json.token) pm.collectionVariables.set('studentToken', json.token);
+    language: text/javascript
+order: 3000

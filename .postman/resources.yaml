@@ -1,0 +1,16 @@
+# Use this workspace to collaborate
+workspace:
+  id: 0743eedc-6da8-4465-89b5-16bc6ee31056
+
+localResources:
+  collections:
+    - ../campus-lost-found-portal/postman/Sai University Campus Lost & Found
+      Portal API
+  environments:
+    - ../campus-lost-found-portal/postman/environment.json
+
+# Each entry here maps a local resource to one or more corresponding objects in Postman Cloud
+
+cloudResources:
+  collections:
+    ../campus-lost-found-portal/postman/Sai University Campus Lost & Found Portal API: 745a9fa0-7082-41a6-87aa-6bdf5fd6b664

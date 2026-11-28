@@ -1,0 +1,19 @@
+$kind: http-request
+url: https://campus-find-t5ge.onrender.com/api/claims/6b0b2ce561d5ae676f86f68f/review
+method: PATCH
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{adminToken}}
+  X-Requested-With: XMLHttpRequest
+body:
+  type: text
+  content: |-
+    {
+      "status": "Rejected",
+      "adminResponse": "Insufficient proof of ownership."
+    }
+scripts:
+  - type: afterResponse
+    code: pm.test('Status is 200', () => pm.response.to.have.status(200));
+    language: text/javascript
+order: 15000

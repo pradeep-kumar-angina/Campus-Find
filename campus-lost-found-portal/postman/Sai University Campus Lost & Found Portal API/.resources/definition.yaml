@@ -1,0 +1,11 @@
+$kind: collection
+description: Complete 16-case Postman test suite covering authentication, CRUD, search/filtering, duplicate prevention, claim workflow, and role-based admin authorization.
+variables:
+  baseUrl: http://localhost:3000/api
+  studentToken: ""
+  secondStudentToken: ""
+  adminToken: ""
+  createdItemId: ""
+  deletableItemId: ""
+  createdClaimId: ""
+  secondClaimId: ""

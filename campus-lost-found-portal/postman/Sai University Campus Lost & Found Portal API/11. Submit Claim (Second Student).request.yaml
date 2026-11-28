@@ -1,0 +1,22 @@
+$kind: http-request
+url: https://campus-find-t5ge.onrender.com/api/claims
+method: POST
+headers:
+  Content-Type: application/json
+  X-Requested-With: XMLHttpRequest
+body:
+  type: text
+  content: |-
+    {
+      "itemId": "6b0b4384fb486d00790486eb",
+      "description": "This black backpack belongs to me.",
+      "verificationDetails": "Blue backpack containing a notebook."
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status is 201', () => pm.response.to.have.status(201));
+      const json = pm.response.json();
+      if (json.claim && json.claim.id) pm.collectionVariables.set('createdClaimId', json.claim.id);
+    language: text/javascript
+order: 11000

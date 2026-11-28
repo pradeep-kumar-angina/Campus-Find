@@ -1,0 +1,4 @@
+name: Onrender API
+values:
+  - key: baseUrl
+    value: 'https://campus-find-t5ge.onrender.com'

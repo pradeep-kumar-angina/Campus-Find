@@ -1,0 +1,35 @@
+$kind: http-request
+url: https://campus-find-t5ge.onrender.com/api/items
+method: POST
+headers:
+  - key: Content-Type
+    value: application/json
+    disabled: false
+  - key: Authorization
+    value: Bearer {{studentToken}}
+    disabled: true
+  - key: X-Requested-With
+    value: XMLHttpRequest
+    disabled: false
+    description: ""
+body:
+  type: json
+  content: |-
+    {
+      "itemName": "Test Notebook",
+      "category": "Books",
+      "description": "Notebook created for deletion testing",
+      "listingType": "lost",
+      "campusLocation": "Library",
+      "dateLostOrFound": "2026-11-28"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status is 201', () => pm.response.to.have.status(201));
+      const json = pm.response.json();
+      if (json.item && json.item.id) pm.collectionVariables.set('createdItemId', json.item.id);
+    language: text/javascript
+order: 6000

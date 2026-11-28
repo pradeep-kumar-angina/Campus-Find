@@ -1,0 +1,23 @@
+$kind: http-request
+url: https://campus-find-t5ge.onrender.com/api/auth/register
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "name": "Second Student",
+      "studentId": "SAI2026098",
+      "email": "secondstudent@example.com",
+      "phone": "9876543210",
+      "password": "Student@2026"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status is 201', () => pm.response.to.have.status(201));
+      const json = pm.response.json();
+      if (json.token) pm.collectionVariables.set('studentToken', json.token);
+    language: text/javascript
+order: 1000

@@ -1,0 +1,20 @@
+$kind: http-request
+url: https://campus-find-t5ge.onrender.com/api/auth/register
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "name": "Karthik Duplicate",
+      "email": "karthik.rajan@saiuniversity.edu.in",
+      "studentId": "SU2026CSE102",
+      "phone": "+91 98401 55002",
+      "password": "SecurePass@2026"
+    }
+scripts:
+  - type: afterResponse
+    code: pm.test('Status is 409', () => pm.response.to.have.status(409));
+    language: text/javascript
+order: 2000

@@ -11,7 +11,7 @@
 
 ## 🌐 Live Website
 
-**[Open Campus Lost & Found Portal](https://campus-find-t5ge.onrender.com)**
+**[Open Campus Lost & Found Portal](https://campus-find-t5ge.onrender.com/index.html)**
 
 The hosted service may take a little time to respond after a period of inactivity.
 
